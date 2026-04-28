@@ -1,0 +1,180 @@
+export type Category = "市場調查" | "內容創作" | "數據處理" | "社群行銷" | "電商自動化" | "客服支援";
+
+export interface Lobster {
+  id: string;
+  name: string;
+  emoji: string;
+  tagline: string;
+  description: string;
+  category: Category;
+  price: number;
+  rating: number;
+  reviewCount: number;
+  installs: number;
+  seller: { name: string; avatar: string; verified: boolean };
+  compatibleVersion: string;
+  llm: string[];
+  skills: string[];
+  virusScan: "passed" | "pending";
+  featured?: boolean;
+  updatedAt: string;
+}
+
+export const categories: { name: Category; emoji: string; color: string }[] = [
+  { name: "市場調查", emoji: "🔍", color: "bg-accent/15 text-accent" },
+  { name: "內容創作", emoji: "✍️", color: "bg-primary/15 text-primary" },
+  { name: "數據處理", emoji: "📊", color: "bg-success/15 text-success" },
+  { name: "社群行銷", emoji: "📱", color: "bg-primary-glow/20 text-primary-deep" },
+  { name: "電商自動化", emoji: "🛒", color: "bg-secondary text-secondary-foreground" },
+  { name: "客服支援", emoji: "💬", color: "bg-accent/15 text-accent" },
+];
+
+export const lobsters: Lobster[] = [
+  {
+    id: "ig-post-master",
+    name: "IG 貼文大師龍蝦",
+    emoji: "📸",
+    tagline: "自動生成爆款 IG 貼文 + Hashtag 排程",
+    description: "專為台灣 IG 創作者設計。輸入主題,自動產出貼文文案、Hashtag 組合、最佳發文時間建議,並可串接 Meta API 排程。內建 50+ 爆款模板。",
+    category: "內容創作",
+    price: 890,
+    rating: 4.8,
+    reviewCount: 127,
+    installs: 1240,
+    seller: { name: "小肥蝦工作室", avatar: "🦐", verified: true },
+    compatibleVersion: "OpenClaw 0.8+",
+    llm: ["GPT-4o", "Claude 3.5"],
+    skills: ["ig-content-gen", "hashtag-research", "schedule-optimize"],
+    virusScan: "passed",
+    featured: true,
+    updatedAt: "2026-04-20",
+  },
+  {
+    id: "market-research-pro",
+    name: "市場調查專家龍蝦",
+    emoji: "🔬",
+    tagline: "10 分鐘產出競品分析 + SWOT 報告",
+    description: "輸入產業關鍵字,自動爬取競品資訊、用戶評論、市場趨勢,生成完整 PDF 報告。支援台灣本地電商平台(蝦皮、momo、PChome)。",
+    category: "市場調查",
+    price: 1490,
+    rating: 4.9,
+    reviewCount: 89,
+    installs: 678,
+    seller: { name: "Data 龍蝦研究室", avatar: "🧑‍🔬", verified: true },
+    compatibleVersion: "OpenClaw 0.7+",
+    llm: ["GPT-4o", "Gemini 2.0"],
+    skills: ["web-scrape", "competitor-analysis", "report-gen"],
+    virusScan: "passed",
+    featured: true,
+    updatedAt: "2026-04-22",
+  },
+  {
+    id: "excel-wizard",
+    name: "Excel 巫師龍蝦",
+    emoji: "📈",
+    tagline: "自然語言操作 Excel,公式不再卡住",
+    description: "用講的就能完成樞紐分析、VLOOKUP、複雜公式。支援大型檔案處理、自動圖表、清洗髒資料。中小企業會計救星。",
+    category: "數據處理",
+    price: 590,
+    rating: 4.7,
+    reviewCount: 203,
+    installs: 2150,
+    seller: { name: "嘉航", avatar: "👨‍💻", verified: true },
+    compatibleVersion: "OpenClaw 0.8+",
+    llm: ["GPT-4o-mini", "Claude 3.5"],
+    skills: ["excel-ops", "data-clean", "chart-gen"],
+    virusScan: "passed",
+    featured: true,
+    updatedAt: "2026-04-25",
+  },
+  {
+    id: "tiktok-trend-hunter",
+    name: "TikTok 趨勢獵人龍蝦",
+    emoji: "🎵",
+    tagline: "每日推送爆款短影音題材 + 腳本",
+    description: "監測台灣 TikTok 熱門趨勢,自動產出符合演算法的短影音腳本、BGM 建議、開頭 3 秒鉤子。",
+    category: "社群行銷",
+    price: 1290,
+    rating: 4.6,
+    reviewCount: 64,
+    installs: 412,
+    seller: { name: "短影音實驗室", avatar: "🎬", verified: false },
+    compatibleVersion: "OpenClaw 0.8+",
+    llm: ["GPT-4o"],
+    skills: ["trend-monitor", "script-gen", "hook-design"],
+    virusScan: "passed",
+    updatedAt: "2026-04-18",
+  },
+  {
+    id: "shopee-auto-reply",
+    name: "蝦皮智能客服龍蝦",
+    emoji: "🛍️",
+    tagline: "24h 自動回覆買家,訂單轉化 +30%",
+    description: "串接蝦皮商家後台,自動回覆常見問題、追蹤訂單、處理退換貨諮詢。支援台灣口語化回應。",
+    category: "客服支援",
+    price: 1990,
+    rating: 4.5,
+    reviewCount: 41,
+    installs: 287,
+    seller: { name: "電商加速器", avatar: "⚡", verified: true },
+    compatibleVersion: "OpenClaw 0.8+",
+    llm: ["GPT-4o-mini"],
+    skills: ["shopee-api", "auto-reply", "order-tracking"],
+    virusScan: "passed",
+    updatedAt: "2026-04-15",
+  },
+  {
+    id: "ec-product-writer",
+    name: "電商文案龍蝦",
+    emoji: "🛒",
+    tagline: "上傳產品照,秒生成銷售文案",
+    description: "看圖寫文案,自動產出商品標題、賣點 bullet points、SEO 關鍵字、A+ 內容。支援蝦皮/momo 規格。",
+    category: "電商自動化",
+    price: 690,
+    rating: 4.7,
+    reviewCount: 156,
+    installs: 1580,
+    seller: { name: "賣場救星", avatar: "💰", verified: true },
+    compatibleVersion: "OpenClaw 0.8+",
+    llm: ["GPT-4o", "Gemini 2.0"],
+    skills: ["vision-analyze", "copy-write", "seo-optimize"],
+    virusScan: "passed",
+    updatedAt: "2026-04-21",
+  },
+  {
+    id: "fb-ads-optimizer",
+    name: "FB 廣告優化龍蝦",
+    emoji: "📢",
+    tagline: "自動 A/B 測試,降低 CPA 40%",
+    description: "監測廣告數據,自動產出新版本素材建議、調整受眾、分配預算。需串接 Meta Business Suite。",
+    category: "社群行銷",
+    price: 2490,
+    rating: 4.8,
+    reviewCount: 32,
+    installs: 198,
+    seller: { name: "成長駭客龍蝦", avatar: "🚀", verified: true },
+    compatibleVersion: "OpenClaw 0.8+",
+    llm: ["GPT-4o", "Claude 3.5"],
+    skills: ["meta-api", "ab-test", "budget-optimize"],
+    virusScan: "passed",
+    updatedAt: "2026-04-23",
+  },
+  {
+    id: "csv-cleaner",
+    name: "CSV 清潔龍蝦",
+    emoji: "🧹",
+    tagline: "髒資料一鍵變乾淨,匯出標準格式",
+    description: "處理千行 CSV/Excel:去重、標準化日期、補空值、欄位對齊。給資料分析師的好幫手。",
+    category: "數據處理",
+    price: 390,
+    rating: 4.9,
+    reviewCount: 287,
+    installs: 3420,
+    seller: { name: "資料工坊", avatar: "🛠️", verified: true },
+    compatibleVersion: "OpenClaw 0.7+",
+    llm: ["GPT-4o-mini"],
+    skills: ["csv-parse", "data-clean", "format-convert"],
+    virusScan: "passed",
+    updatedAt: "2026-04-24",
+  },
+];
